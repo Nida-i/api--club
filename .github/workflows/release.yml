@@ -1,0 +1,14 @@
+name: Release
+
+# Les tags, images et charts sont produits par la CI, jamais à la main (voir docs/RELEASING.md)
+on:
+  push:
+    branches: [main, 'release-candidate/**']
+
+jobs:
+  release:
+    uses: Nida-i/ci-workflows/.github/workflows/component-release.yml@main
+    permissions:
+      contents: write        # création du tag et de la GitHub Release
+      packages: write        # publication de l'image et du chart sur ghcr.io
+      pull-requests: read    # retrouver la PR mergée dans main
