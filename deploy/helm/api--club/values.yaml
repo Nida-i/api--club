@@ -1,0 +1,9 @@
+# Valeurs propres à api--club. Toutes les autres viennent de library--chart, avec leur documentation :
+# https://github.com/Nida-i/library--chart/blob/main/values.yaml
+# L'environnement les surcharge depuis le repo de configuration (values.yaml de sa branche + secrets déchiffrés).
+
+# Remplacé en entier par le application.yml de l'environnement
+applicationConfig: |
+  spring:
+    jpa:
+      show-sql: false

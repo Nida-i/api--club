@@ -1,0 +1,18 @@
+name: CI Pipeline
+
+# Déclenche le pipeline sur les PR vers main ou vers une branche de version,
+# et à chaque push sur main (publication de la doc OpenAPI)
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main, 'release-candidate/**']
+
+jobs:
+  ci:
+    uses: Nida-i/ci-workflows/.github/workflows/component-ci.yml@main
+    permissions:
+      contents: write   # publication sur la branche gh-pages
+      packages: read    # chart partagé, visible seulement dans l'organisation
+    secrets:
+      sonar_token: ${{ secrets.SONAR_TOKEN }}

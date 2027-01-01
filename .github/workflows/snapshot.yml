@@ -1,0 +1,16 @@
+name: Snapshot
+
+# Image temporaire d'une branche : étiquette "snapshot" sur une PR, ou lancement manuel
+on:
+  pull_request:
+    types: [labeled, synchronize]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * *'   # nettoyage quotidien (actif une fois le workflow présent sur main)
+
+jobs:
+  snapshot:
+    uses: Nida-i/ci-workflows/.github/workflows/component-snapshot.yml@main
+    permissions:
+      contents: read
+      packages: write

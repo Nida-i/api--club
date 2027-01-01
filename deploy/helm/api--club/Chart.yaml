@@ -1,0 +1,11 @@
+apiVersion: v2
+name: api--club
+description: Groups, students, sessions and attendance of the poetry memorization club
+type: application
+# Version du chart = version de l'application : posées par le workflow Release (helm package --version / --app-version)
+version: 0.0.0
+appVersion: "0.0.0"
+dependencies:
+  - name: library--chart
+    version: 0.1.0
+    repository: oci://ghcr.io/nida-i/charts
